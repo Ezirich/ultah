@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Ulang Tahun 💕</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <audio id="bgm" loop>
+  <source src="Jaz - Bersamamu (Official Lyric Video).mp3" type="audio/mpeg">
+</audio>
+
+
+
+  <div class="music-control" id="musicControl">🎵</div>
+
+  <div class="container">
+    <div class="slide active">
+      <h1>Hai Indah ✋ </h1>
+      <p>Ini Aku Hassan Wirayuda</p>
+      <span> Klik tombol musik dulu yaa, terus klik di mana saja untuk mulai 💫</span>
+    </div>
+    <div class="slide">
+      <h1>💐 Selamat Ulang Tahun yang ke 23 💐</h1>
+      <h1>Indah Maya Sari Ritonga</h1>
+      <h1>25-10-2002</h1>
+      <p>Hari ini adalah hari spesialmu...</p>
+      <span> Klik untuk lanjut 💫</span>
+    </div>
+
+    <div class="slide">
+      <h1>🌹 Terima Kasih 🌹</h1>
+      <p>Terima kasih telah menjadi alasan di balik setiap senyumku, dan warna di setiap kisah hidupku.</p>
+      <span>Klik untuk lanjut 💫</span>
+    </div>
+
+    <div class="slide">
+      <h1>💞 Harapan 💞</h1>
+      <p>Aku berharap setiap impianmu tumbuh menjadi kenyataan, dan kebahagiaan selalu menari lembut di sekelilingmu.</p>
+      <span>Klik untuk lanjut 💫</span>
+    </div>
+
+    <div class="slide">
+         <img src="img/1.jpg" alt="Foto kenangan" class="foto-romantis">
+      <h1>🎂 Happy Birthday 🎂</h1>
+      <p>Cintaku padamu tak terikat oleh hari; ia hidup dalam setiap detik — hari ini, esok, dan selamanya.❤️</p>
+      <span>🎉🎉🎉</span>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const bgm = document.getElementById('bgm');
+    const musicControl = document.getElementById('musicControl');
+    let current = 0;
+    let started = false;
+    let isPlaying = false;
+
+    // Klik untuk mulai musik & slide
+    document.body.addEventListener('click', () => {
+      if (!started) {
+        bgm.play().then(() => {
+          isPlaying = true;
+          musicControl.textContent = '🔊';
+        }).catch(() => {});
+        started = true;
+      }
+
+      slides[current].classList.remove('active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('active');
+    });
+
+    // Tombol play/pause musik
+    musicControl.addEventListener('click', (e) => {
+      e.stopPropagation(); // Biar nggak ganti slide saat diklik
+      if (isPlaying) {
+        bgm.pause();
+        isPlaying = false;
+        musicControl.textContent = '🔇';
+      } else {
+        bgm.play();
+        isPlaying = true;
+        musicControl.textContent = '🔊';
+      }
+    });
+
+    // Efek bunga jatuh
+    function createFlower() {
+      const flower = document.createElement('div');
+      flower.classList.add('flower');
+      flower.style.left = Math.random() * 100 + 'vw';
+      flower.style.animationDuration = 3 + Math.random() * 5 + 's';
+      flower.innerHTML = '🌸';
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 8000);
+    }
+    setInterval(createFlower, 400);
+  </script>
+</body>
+</html>

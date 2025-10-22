@@ -1,0 +1,104 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.container {
+  text-align: center;
+  color: #fff;
+  transition: all 0.6s ease;
+  z-index: 2;
+  position: relative;
+}
+
+.slide {
+  display: none;
+  animation: fadeIn 1s ease;
+}
+
+.slide.active {
+  display: block;
+}
+
+h1 {
+  font-size: 2.6em;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+}
+
+p {
+  font-size: 1.3em;
+  max-width: 500px;
+  margin: 0 auto 20px;
+}
+
+span {
+  font-size: 1em;
+  opacity: 0.9;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Efek bunga jatuh */
+.flower {
+  position: fixed;
+  top: -2em;
+  font-size: 1.5em;
+  animation: fall linear forwards;
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+/* Tombol kontrol musik 🎵 */
+.music-control {
+  position: fixed;
+  bottom: 20px;
+  right: 25px;
+  font-size: 1.8em;
+  background: rgba(255,255,255,0.3);
+  backdrop-filter: blur(6px);
+  border-radius: 50%;
+  padding: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  z-index: 3;
+}
+
+.music-control:hover {
+  background: rgba(255,255,255,0.6);
+  transform: scale(1.1);
+}
+.foto-romantis {
+  width: 300px;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(255, 100, 150, 0.6);
+  margin-bottom: 20px;
+  transition: transform 0.3s ease;
+}
+
+.foto-romantis:hover {
+  transform: scale(1.05);
+}
+
